@@ -124,6 +124,61 @@
       {% endcomponent %}
     {% endcomponent %}
   {% endif %}
+
+  {% component "plos_heading" level=3 css_class="govuk-heading-m govuk-!-margin-top-9" %}Disable the accordion{% endcomponent %}
+
+  {% component "plos_text_box"%}
+    By default each item is rendered inside a collapsible accordion section. If <code>max_items</code> is set to a low number
+    and each item is fairly small, you can set <code>accordion=False</code> for a simpler layout.
+  {% endcomponent %}
+
+  <div id="conference-errors">
+    {% component "plos_error_summary" entries=conferences.error_summary %}{% endcomponent %}
+  </div>
+
+  <form method="post" action="{{ add_more_url }}" novalidate>
+    {% csrf_token %}
+    {% component "plos_add_more"
+                 name="conferences"
+                 item_label="conference"
+                 values=conferences.values
+                 max_items=max_items
+                 htmx_url=add_more_url
+                 errors=conferences.errors
+                 collapsed=conferences.collapsed
+                 last_action=conferences.last_action
+                 error_summary_id="conference-errors"
+                 accordion=False %}
+      {% fill "item" data="slot_data" %}
+        {% component "plos_text_input"
+          label="Conference {{ slot_data.index|add:1 }} name"
+          name="conference_{{ slot_data.index }}"
+          field_id="conference_{{ slot_data.index }}"
+          value=slot_data.value
+          errors=slot_data.errors.conference
+          autofocus=slot_data.autofocus
+        %}{% endcomponent %}
+      {% endfill %}
+    {% endcomponent %}
+
+    {% component "plos_button_group" %}
+      {% component "plos_button" button_type="submit" field_name="continue" form_action="{{ add_more_url }}#conference-errors" %}
+        {% fill "default" %}Save conferences{% endfill %}
+      {% endcomponent %}
+    {% endcomponent %}
+  </form>
+
+  {% if conferences.just_saved %}
+    {% component "plos_inset_text" %}
+      {% component "plos_heading" level=4 css_class="govuk-heading-s" %}Saved conferences{% endcomponent %}
+      {% component "plos_bulleted_list" name="saved_conferences" %}
+        {% for conference in conferences.saved %}
+          {% component "plos_bulleted_list_option" %}{{ conference }}{% endcomponent %}
+        {% endfor %}
+      {% endcomponent %}
+    {% endcomponent %}
+  {% endif %}
+
   {% component "plos_section_break" / %}
 
   {% component "plos_heading" level=2 %}How to use it{% endcomponent %}
@@ -345,8 +400,13 @@ def patents_page(request):
         <td class="govuk-table__cell">None</td>
       </tr>
       <tr class="govuk-table__row">
+        <td class="govuk-table__cell"><code>accordion</code></td>
+        <td class="govuk-table__cell">Whether to render items inside an accordion.</td>
+        <td class="govuk-table__cell">True</td>
+      </tr>
+      <tr class="govuk-table__row">
         <td class="govuk-table__cell"><code>collapsed</code></td>
-        <td class="govuk-table__cell">Indexes of items to render collapsed after an add or delete, from <code>collapsed_after_add_or_delete</code>.</td>
+        <td class="govuk-table__cell">Indexes of items to render collapsed after an add or delete, from <code>collapsed_after_add_or_delete</code>. If <code>accordion=False</code>, this has no effect.</td>
         <td class="govuk-table__cell">None</td>
       </tr>
       <tr class="govuk-table__row">

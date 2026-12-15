@@ -163,6 +163,7 @@ class AddMore(PLOSBaseComponent):
         confirm_delete_title: str | None = None,
         confirm_delete_text: str = CONFIRM_DELETE_TEXT,
         enter_submits: str | None = "continue",
+        accordion: bool = True,
     ):
         errors = errors or []
         count = len(values)
@@ -212,6 +213,7 @@ class AddMore(PLOSBaseComponent):
             "delete_icon_size": delete_icon_size,
             "add_icon": add_icon if add_icon is not None else IconFontSetting.get_add_item_icon(),
             "delete_icon": delete_icon if delete_icon is not None else IconFontSetting.get_delete_item_icon(),
+            "accordion": accordion,
         }
 
     @staticmethod
