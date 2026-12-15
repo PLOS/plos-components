@@ -177,9 +177,12 @@ def _add_more_demo(request, name, field, label, message):
 def add_more_page(request):
     """Render the add more demos. Add and delete re-render the form; only Save persists."""
     patents = _add_more_demo(request, "patents", "patent", "patent", "Enter a patent number or application")
+    authors = (_add_more_demo(request, "authors", "author", "author", "Enter an author name"),)
+    conferences = _add_more_demo(request, "conferences", "conference", "conference", "Enter a conference name")
     ctx = {
         "patents": patents,
-        "authors": _add_more_demo(request, "authors", "author", "author", "Enter an author name"),
+        "authors": authors,
+        "conferences": conferences,
         "max_items": ADD_MORE_MAX,
         "add_more_url": request.path,
     }
