@@ -28,4 +28,28 @@
     {% component "plos_checkboxes_option" value="example_error2" %} Example 2 {% endcomponent %}
     {% component "plos_checkboxes_option" value="example_error3" checked=True exclusive=True %} None of the above {% endcomponent %}
   {% endcomponent %}
+
+  {% component "plos_text_box" %}
+    Note that if Javascript is disabled, the conditional content will always be visible.
+  {% endcomponent %}
+
+  {% component "plos_checkboxes"
+    name="example_conditional"
+    legend="Example checkboxes with conditional content:"
+    hint="If Javascript is unavailable, the conditional content will always be visible." %}
+    {% component "plos_checkboxes_option" value="example_conditional1" checked=True field_id="example_conditional_option_1" %} Example 1 {% endcomponent %}
+    {% component "plos_checkboxes_conditional_content" for_field_id="example_conditional_option_1" %}
+        {% component "plos_banner" %}This only shows up when Example 1 is checked.{% endcomponent %}
+    {% endcomponent %}
+
+    {% component "plos_checkboxes_option" value="example_conditional2" checked=True field_id="example_conditional_option_2" %} Example 2 {% endcomponent %}
+    {% component "plos_checkboxes_conditional_content" for_field_id="example_conditional_option_2" %}
+        {% component "plos_banner" %}This only shows up when Example 2 is checked.{% endcomponent %}
+    {% endcomponent %}
+
+    {% component "plos_checkboxes_option" value="example_conditional3" field_id="example_conditional_option_3" %} Example 3 {% endcomponent %}
+    {% component "plos_checkboxes_conditional_content" for_field_id="example_conditional_option_3" %}
+        {% component "plos_banner" %}This only shows up when Example 3 is checked.{% endcomponent %}
+    {% endcomponent %}
+  {% endcomponent %}
 {% endblock ds_content %}
