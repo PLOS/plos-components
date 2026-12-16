@@ -1,5 +1,6 @@
+from typing import Literal
 from django_components import register
-
+from ....utils.govuk_helper import label_class_from_size
 from ..base.base_component import PLOSBaseComponent
 
 
@@ -16,6 +17,7 @@ class FileUploadImproved(PLOSBaseComponent):
         field_id: str,
         name: str,
         label: str,
+        label_size: Literal["small", "medium", "large"] = "small",
         hint: str | None = None,  # None = not shown
         multiple: bool = True,  # True = allow multiple file selection
         accept: str | None = None,  # None = any file type
@@ -31,4 +33,5 @@ class FileUploadImproved(PLOSBaseComponent):
             "accept": accept,
             "disabled": disabled,
             "errors": errors or [],
+            "label_class": label_class_from_size(label_size),
         }

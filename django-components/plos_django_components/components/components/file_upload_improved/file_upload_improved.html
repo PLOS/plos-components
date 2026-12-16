@@ -1,6 +1,6 @@
 
 <div class="govuk-file-upload-improved govuk-form-group{% if errors %} govuk-form-group--error{% endif %}">
-    <label class="govuk-label" for="{{ field_id }}">
+    <label class="{{ label_class }}" for="{{ field_id }}">
         {{ label }}
     </label>
     {% if hint %}

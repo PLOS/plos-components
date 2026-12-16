@@ -5,67 +5,37 @@
 {% endblock ds_title %}
 
 {% block ds_content %}
-{% component "plos_error_summary" entries=[{"label": "Example", "anchor": "example_5", "message": "Please select an option" }] %}{% endcomponent %}
+{% component "plos_error_summary" entries=[{"label": "Example", "anchor": "example_5_option_1", "message": "Please select an option" }] %}{% endcomponent %}
   {% component "plos_heading" level=1 %}
     Radios
   {% endcomponent %}
-  
-  {% component "plos_heading" level=3%}
-    Unselected state:
-  {% endcomponent %}
 
-  {% component "plos_radio_selection" name="example_1" %}
+  {% component "plos_radio_selection" name="example_1" legend="Unselected state" legend_size="medium" %}
     {%  component "plos_radio_selection_option" %} Option 1 {% endcomponent %}
     {%  component "plos_radio_selection_option" %} Option 2 {% endcomponent %}
   {%  endcomponent %}
 
-  
-  {% component "plos_heading" level=3%}
-    With hint:
-  {% endcomponent %}
-
-  {% component "plos_radio_selection" name="example_2" hint="This is the second example" %}
+  {% component "plos_radio_selection" name="example_2" hint="This is the second example" legend="With a hint"%}
     {%  component "plos_radio_selection_option" %} Option 1 {% endcomponent %}
     {%  component "plos_radio_selection_option" %} Option 2 {% endcomponent %}
   {%  endcomponent %}
 
-  
-  {% component "plos_heading" level=3%}
-    With option hin
-  ts:{% endcomponent %}
-
-  {% component "plos_radio_selection" name="example_3" %}
+  {% component "plos_radio_selection" name="example_3" legend="With option hints" %}
     {%  component "plos_radio_selection_option" hint="This is a hint for option 1" %} Option 1 {% endcomponent %}
     {%  component "plos_radio_selection_option" hint="This is a hint for option 2" %} Option 2 {% endcomponent %}
   {%  endcomponent %}
 
-  
-  {% component "plos_heading" level=3%}
-    Selected state:
-  {% endcomponent %}
-
-  {% component "plos_radio_selection" name="example_4" %}
+  {% component "plos_radio_selection" name="example_4" legend="Selected state" %}
     {%  component "plos_radio_selection_option" checked="true" %} Option 1 {% endcomponent %}
     {%  component "plos_radio_selection_option" %} Option 2 {% endcomponent %}
   {%  endcomponent %}
-
   
-  {% component "plos_heading" level=3%}
-    Error state:
-  {% endcomponent %}
-
-  {% component "plos_radio_selection" name="example_5" errors=[{"label": "Example", "anchor": "example_5", "message": "Please select an option" }] %}
-    {%  component "plos_radio_selection_option" %} Option 1 {% endcomponent %}
+  {% component "plos_radio_selection" name="example_5" legend="With errors" errors=[{"label": "Example", "anchor": "example_5", "message": "Please select an option" }] %}
+    {%  component "plos_radio_selection_option" field_id="example_5_option_1" %} Option 1 {% endcomponent %}
     {%  component "plos_radio_selection_option" %} Option 2 {% endcomponent %}
   {%  endcomponent %}
 
-  {% component "plos_heading" level=3 %}With conditional content:{% endcomponent %}
-
-  {% component "plos_text_box" %}
-    Note that if Javascript is disabled, the conditional content will always be visible.
-  {% endcomponent %}
-
-  {% component "plos_radio_selection" name="example_6" %}
+  {% component "plos_radio_selection" name="example_6" hint="Note that if Javascript is disabled, the conditional content will always be visible." legend="With conditional content"%}
     {%  component "plos_radio_selection_option" field_id="example_6_option_1" checked="true" %} Option 1 {% endcomponent %}
     {%  component "plos_radio_conditional_content" for_field_id="example_6_option_1" %}
         {% component "plos_banner" %}This only shows up when Option 1 is selected.{% endcomponent %}
@@ -73,4 +43,18 @@
     {%  component "plos_radio_selection_option" field_id="example_6_option_2" %} Option 2 {% endcomponent %}
   {%  endcomponent %}
 
+  {% component "plos_radio_selection" name="example_7" legend="With a small legend" legend_size="small" hint="This is the default legend size" %}
+    {%  component "plos_radio_selection_option" field_id="example_7_option_1" %} Option 1 {% endcomponent %}
+    {%  component "plos_radio_selection_option" %} Option 2 {% endcomponent %}
+  {%  endcomponent %}
+
+  {% component "plos_radio_selection" name="example_8" legend="With a medium legend" legend_size="medium" %}
+    {%  component "plos_radio_selection_option" field_id="example_8_option_1" %} Option 1 {% endcomponent %}
+    {%  component "plos_radio_selection_option" %} Option 2 {% endcomponent %}
+  {%  endcomponent %}
+
+  {% component "plos_radio_selection" name="example_9" legend="With a large legend" legend_size="large" %}
+    {%  component "plos_radio_selection_option" field_id="example_9_option_1" %} Option 1 {% endcomponent %}
+    {%  component "plos_radio_selection_option" %} Option 2 {% endcomponent %}
+  {%  endcomponent %}
 {% endblock ds_content %}
