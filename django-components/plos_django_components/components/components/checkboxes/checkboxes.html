@@ -21,18 +21,24 @@
             {% for option in item_options %}
             <div class="govuk-checkboxes__item">
                 <input class="govuk-checkboxes__input"
-                       id="{{ field_id }}{% if not forloop.first %}-{{ forloop.counter }}{% endif %}"
+                       id="{{ option.id }}"
                        name="{{ name }}"
                        type="checkbox"
                        value="{{ option.value }}"
                        {% if option.checked %} checked{% endif %}
-                       {% if option.exclusive %} data-behaviour="exclusive"{% endif %}>
+                       {% if option.exclusive %} data-behaviour="exclusive"{% endif %}
+                       {% if option.conditional_content %} data-aria-controls="conditional-{{ option.id }}"{% endif %}>
                 <label class="govuk-label govuk-checkboxes__label"
-                       id="{{ field_id }}{% if not forloop.first %}-{{ forloop.counter }}{% endif %}-label"
-                       for="{{ field_id }}{% if not forloop.first %}-{{ forloop.counter }}{% endif %}">
+                       id="{{ option.id }}-label"
+                       for="{{ option.id }}">
                     {{ option.content }}
                 </label>
             </div>
+                {% if option.conditional_content %}
+                    <div class="govuk-checkboxes__conditional govuk-checkboxes__conditional--hidden" id="conditional-{{ option.id }}">
+                        {{ option.conditional_content }}
+                    </div>
+                {% endif %}
             {% endfor %}
         </div>
     </fieldset>
