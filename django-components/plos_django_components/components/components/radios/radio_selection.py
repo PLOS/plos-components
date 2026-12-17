@@ -39,7 +39,7 @@ class _RadioSelectionImpl(PLOSBaseComponent):
         # Unique name to identify this radio selection instance.
         name: str | None = "plos_radio_selection",
         legend: str | None = None,
-        legend_size: Literal["large", "medium", "small"] = "small",
+        legend_class: str | None = None,
         hint: str | None = None,
         errors: list[str] | None = None,
         attrs: dict | None = None,
@@ -53,7 +53,7 @@ class _RadioSelectionImpl(PLOSBaseComponent):
             "radio_selection_options": radio_selection_options,
             "content_attrs": content_attrs,
             "legend": legend,
-            "legend_size": legend_size,
+            "legend_class": legend_class,
             "hint": hint,
             "errors": errors,
         }
@@ -103,7 +103,6 @@ class RadioSelection(PLOSBaseComponent):
             "content_attrs": content_attrs,
             "legend": legend,
             "legend_class": legend_class_from_size(legend_size),
-            "legend_size": legend_size,
             "hint": hint,
             "errors": errors,
         }
@@ -140,6 +139,7 @@ class RadioSelection(PLOSBaseComponent):
                 "name": context["name"],
                 "attrs": context["attrs"],
                 "legend": context["legend"],
+                "legend_class": context["legend_class"],
                 "hint": context["hint"],
                 "errors": errors,
                 "content_attrs": context["content_attrs"],
